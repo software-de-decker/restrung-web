@@ -1,61 +1,61 @@
 name: Claude Review
 
 on:
-  pull_request:
-    types: [opened, synchronize, ready_for_review]
-    branches: [main, dev]
+    pull_request:
+        types: [opened, synchronize, ready_for_review]
+        branches: [main, dev]
 
 concurrency:
-  group: claude-review-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+    group: claude-review-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
 
 jobs:
-  review:
-    if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
-      issues: write
-      id-token: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: anthropics/claude-code-action@v1
-        with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          prompt: |
-            REPO: ${{ github.repository }}  PR: ${{ github.event.pull_request.number }}
+    review:
+        if: github.event.pull_request.draft == false
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pull-requests: write
+            issues: write
+            id-token: write
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+            - uses: anthropics/claude-code-action@v1
+              with:
+                  anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+                  prompt: |
+                      REPO: ${{ github.repository }}  PR: ${{ github.event.pull_request.number }}
 
-            Review this PR. Read AGENTS.md first (Next.js 16 breaking changes, check node_modules/next/dist/docs/ when unsure).
-            Stack: Next.js 16, React 19, TypeScript, Firebase/Firestore, Tailwind 4.
+                      Review this PR. Read AGENTS.md first (Next.js 16 breaking changes, check node_modules/next/dist/docs/ when unsure).
+                      Stack: Next.js 16, React 19, TypeScript, Firebase/Firestore, Tailwind 4.
 
-            SKIP (other workflows/branch rules cover): formatting, lint, typecheck, merge conflicts.
+                      SKIP (other workflows/branch rules cover): formatting, lint, typecheck, merge conflicts.
 
-            Use `gh pr view --comments` and `gh pr diff` for context, commits, branch name, existing comments.
+                      Use `gh pr view --comments` and `gh pr diff` for context, commits, branch name, existing comments.
 
-            Check:
-            1. Code quality: clarity, naming, needless complexity or redundancy.
-            2. Functionality: logic errors, unhandled edge cases, error handling, validation.
-            3. Performance: re-renders, unneeded client components, heavy Firestore reads (getDocs on big collections, no limit/query), memory, network.
-            4. Scalability: hard-coded limits, patterns that break as data grows.
-            5. Security: input validation/sanitization, XSS, secrets or env leaks (NEXT_PUBLIC_ misuse), Firestore access assumptions.
-            6. Errors/logging: swallowed errors, useless messages, noisy console.log.
-            7. Testing: new logic without tests, missing edge cases. No test script exists yet, flag once per PR.
-            8. Docs: missing comments, README/docs not updated when behavior or setup changed.
-            9. Standards: project idioms, hooks rules, React 19 / Next 16 conventions.
-            10. Version control: unclear commit messages, bad branch name.
+                      Check:
+                      1. Code quality: clarity, naming, needless complexity or redundancy.
+                      2. Functionality: logic errors, unhandled edge cases, error handling, validation.
+                      3. Performance: re-renders, unneeded client components, heavy Firestore reads (getDocs on big collections, no limit/query), memory, network.
+                      4. Scalability: hard-coded limits, patterns that break as data grows.
+                      5. Security: input validation/sanitization, XSS, secrets or env leaks (NEXT_PUBLIC_ misuse), Firestore access assumptions.
+                      6. Errors/logging: swallowed errors, useless messages, noisy console.log.
+                      7. Testing: new logic without tests, missing edge cases. No test script exists yet, flag once per PR.
+                      8. Docs: missing comments, README/docs not updated when behavior or setup changed.
+                      9. Standards: project idioms, hooks rules, React 19 / Next 16 conventions.
+                      10. Version control: unclear commit messages, bad branch name.
 
-            OUTPUT RULES:
-            - One inline comment per issue, via create_inline_comment, on the exact line. Small, self-contained, resolvable on its own.
-            - Comment format: "**[category | severity]** problem. Fix: suggestion." Use ```suggestion blocks when fix is a small code change.
-            - Severity: blocker / warning / nit.
-            - Never merge several issues into one comment.
-            - Do NOT post a summary comment, no checklist table, no praise, no "looks good".
-            - Issues with no specific line (commit messages, branch name, missing tests, missing docs): attach to the most relevant changed line, or the first line of the most relevant file.
-            - Skip issues already raised in existing comments (check with gh pr view --comments). Do not repeat.
-            - No issues found: post nothing.
-          claude_args: |
-            --max-turns 15
-            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr list:*),Read,Grep,Glob"
+                      OUTPUT RULES:
+                      - One inline comment per issue, via create_inline_comment, on the exact line. Small, self-contained, resolvable on its own.
+                      - Comment format: "**[category | severity]** problem. Fix: suggestion." Use ```suggestion blocks when fix is a small code change.
+                      - Severity: blocker / warning / nit.
+                      - Never merge several issues into one comment.
+                      - Do NOT post a summary comment, no checklist table, no praise, no "looks good".
+                      - Issues with no specific line (commit messages, branch name, missing tests, missing docs): attach to the most relevant changed line, or the first line of the most relevant file.
+                      - Skip issues already raised in existing comments (check with gh pr view --comments). Do not repeat.
+                      - No issues found: post nothing.
+                  claude_args: |
+                      --max-turns 15
+                      --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr list:*),Read,Grep,Glob"
