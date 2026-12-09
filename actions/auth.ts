@@ -5,6 +5,8 @@ import { login, resetPassword } from '@/lib/firebase/auth/auth-store';
 import { convertToLoginForm, ILoginFormState, IResetPasswordState } from '@/models/forms';
 import { isValidEmail } from '@/utils/validation/email';
 import { redirect } from 'next/navigation';
+import { cookies } from 'next/headers';
+import { SESSION_COOKIE_NAME, SESSION_MAX_AGE_SECONDS } from '@/lib/firebase/auth/session';
 
 export async function loginFormAction(
     _prevState: ILoginFormState,
@@ -21,7 +23,15 @@ export async function loginFormAction(
     }
 
     try {
-        await login(email.trim(), password);
+        const credential = await login(email.trim(), password);
+        const idToken = await credential.user.getIdToken();
+        (await cookies()).set(SESSION_COOKIE_NAME, idToken, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            path: '/',
+            maxAge: SESSION_MAX_AGE_SECONDS,
+        });
     } catch (err) {
         const code = err instanceof FirebaseError ? err.code : '';
         const error =
