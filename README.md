@@ -12,7 +12,7 @@ A personal tennis string tracking app. Keep track of your rackets, string collec
 
 ## Tech Stack
 
-- **Frontend** — Next.js, TypeScript, Tailwind CSS
+- **Frontend** — Next.js, TypeScript, SCSS
 - **Backend** — Firebase (Firestore, Authentication)
 - **Hosting** — Vercel
 - **CI/CD** — GitHub Actions
@@ -90,6 +90,7 @@ restrung-web/
 ## Development Workflow
 
 Branches:
+
 - `main` — production, deployed to [restrung.seandd.be](https://restrung.seandd.be)
 - `dev` — staging, deployed to [dev.restrung.seandd.be](https://dev.restrung.seandd.be)
 - `feature/*` — feature branches, PR into `dev`
@@ -105,6 +106,7 @@ GitHub Actions runs on every push and PR:
 - `typecheck` — TypeScript compiler check
 
 Vercel handles deployments automatically:
+
 - Push to `dev` → deploys to staging
 - Push to `main` → deploys to production
 - Open a PR → generates a preview deployment
