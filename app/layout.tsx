@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
+import AuthGuard from '@/components/auth-guard';
 import './globals.scss';
 
 config.autoAddCss = false;
@@ -17,7 +18,9 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en">
-            <body>{children}</body>
+            <body>
+                <AuthGuard>{children}</AuthGuard>
+            </body>
         </html>
     );
 }
