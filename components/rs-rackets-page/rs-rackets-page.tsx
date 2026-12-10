@@ -1,32 +1,13 @@
-import Image from 'next/image';
-import Link from 'next/link';
 import RsButton from '@/components/rs-button/rs-button';
 import RsInput from '@/components/rs-input/rs-input';
+import RsPageHeader from '@/components/rs-page-header/rs-page-header';
 import RsRacketCard from '@/components/rs-racket-card/rs-racket-card';
 import './rs-rackets-page.scss';
 
 export default function RsRacketsPage() {
     return (
         <div className="rackets-page">
-            <header className="rackets-header">
-                <div className="rackets-header-brand">
-                    <Image
-                        src="https://res.cloudinary.com/kjyi3o5l/image/upload/v1796669027/logo.png"
-                        alt=""
-                        width={44}
-                        height={44}
-                    />
-                    <span>Restrung</span>
-                </div>
-                <nav className="rackets-header-nav" aria-label="Main">
-                    <Link href="/">Home</Link>
-                    <Link href="/rackets" aria-current="page">
-                        Rackets
-                    </Link>
-                    <span>Strings</span>
-                    <span>Settings</span>
-                </nav>
-            </header>
+            <RsPageHeader />
 
             <main className="rackets-main">
                 <div className="rackets-title">
