@@ -1,0 +1,18 @@
+.rackets-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+
+  .btn {
+    min-height: 44px;
+    padding: 0 var(--space-5);
+  }
+
+  span {
+    min-width: 80px;
+    text-align: center;
+    font: var(--text-body-small);
+    color: var(--ink-muted);
+  }
+}
