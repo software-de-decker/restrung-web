@@ -1,0 +1,107 @@
+.racket-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-2) var(--space-3) var(--space-3);
+    background: var(--surface-200);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow:
+        0 1px 2px rgb(0 0 0 / 6%),
+        0 4px 14px rgb(0 0 0 / 6%);
+}
+
+.racket-card-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.racket-card-image {
+    flex: none;
+    width: 64px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--surface-100);
+}
+
+.racket-card-details {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.racket-card-brand {
+    min-height: 14px;
+    font: var(--text-caption);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.racket-card-name {
+    min-height: 24px;
+    font: var(--text-subheading);
+}
+
+.racket-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    font: var(--text-body-small);
+    color: var(--ink-muted);
+}
+
+.racket-card-number {
+    font-family: var(--font-mono);
+}
+
+.racket-card-user {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.racket-card-favorite,
+.racket-card-open {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border-radius: var(--radius-sm);
+}
+
+.racket-card-favorite {
+    width: 44px;
+    color: var(--brand);
+}
+
+.racket-card-open {
+    width: 32px;
+    color: var(--ink-muted);
+}
+
+.racket-card-image-icon {
+    font-size: 36px;
+    color: var(--accent);
+}
+
+.racket-card-user svg {
+    font-size: 12px;
+}
+
+.racket-card-favorite svg {
+    font-size: 20px;
+}
+
+.racket-card-open svg {
+    font-size: 16px;
+}
