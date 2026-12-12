@@ -16,12 +16,15 @@ Every PR description uses this format:
 <Short description of what is implemented, fixed, or refactored.>
 
 ## Added
+
 - ...
 
 ## Updated
+
 - ...
 
 ## Deleted
+
 - ...
 ```
 
