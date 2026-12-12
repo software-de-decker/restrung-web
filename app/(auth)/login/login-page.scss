@@ -9,6 +9,7 @@
         justify-content: space-between;
         background-color: var(--surface-200);
         padding: var(--space-8);
+        padding-left: max(var(--space-8), env(safe-area-inset-left));
 
         .brand-row {
             width: 100%;
@@ -59,6 +60,7 @@
         align-items: center;
         width: 100%;
         position: relative;
+        padding-right: env(safe-area-inset-right);
 
         .version-number {
             display: none;
@@ -76,6 +78,10 @@
 
         .info-column {
             display: none;
+        }
+
+        .form-column {
+            padding-left: env(safe-area-inset-left);
         }
 
         .form-column .version-number {
