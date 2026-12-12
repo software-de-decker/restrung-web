@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBars, faUser, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './rs-header.scss';
@@ -29,40 +31,6 @@ function isActive(pathname: string, href: string) {
     return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function MenuIcon() {
-    return (
-        <svg width="24" height="24" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
-            <path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z" />
-        </svg>
-    );
-}
-
-function CloseIcon() {
-    return (
-        <svg width="24" height="24" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-            <path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" />
-        </svg>
-    );
-}
-
-function AvatarIcon() {
-    return (
-        <svg
-            width="28"
-            height="28"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            aria-hidden="true"
-        >
-            <circle cx="12" cy="9" r="4" />
-            <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7" />
-        </svg>
-    );
-}
-
 interface ProfileMenuProps {
     className: string;
     userName: string;
@@ -84,7 +52,7 @@ function ProfileMenu({ className, userName, open, onToggle, onLogout }: ProfileM
                     aria-expanded={open}
                 >
                     <span className="profile-avatar">
-                        <AvatarIcon />
+                        <FontAwesomeIcon icon={faUser} />
                     </span>
                     <span className="profile-name">{userName}</span>
                 </button>
@@ -196,7 +164,7 @@ export default function RsHeader({ userName = 'Account', onLogout }: RsHeaderPro
                     aria-expanded={menuOpen}
                     aria-controls="main-nav"
                 >
-                    {menuOpen ? <CloseIcon /> : <MenuIcon />}
+                    <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
                 </button>
             </div>
 

@@ -44,7 +44,12 @@ $link-height: 44px;
         margin-left: auto;
         padding: var(--space-2) 0 var(--space-2) var(--space-2);
         border-radius: var(--radius-sm);
+        font-size: 24px;
         color: var(--ink-inverse);
+
+        svg {
+            width: 1em;
+        }
     }
 
     /* Navigation: collapsible panel on mobile */
@@ -173,9 +178,7 @@ $link-height: 44px;
         background: var(--ink-inverse-wash-strong);
         transition: background-color 0.25s ease;
 
-        svg {
-            margin-top: var(--space-1);
-        }
+        font-size: 16px;
     }
 
     .profile-name {
