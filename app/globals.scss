@@ -23,8 +23,18 @@
     --ink-wash-strong: #1d1d1f1a;
     --ink-muted: #6e6e73;
     --ink-inverse: #ffffff;
+    --ink-inverse-muted: #ffffffcc;
+    --ink-inverse-wash: #ffffff29;
+    --ink-inverse-wash-strong: #ffffff3d;
+    --ink-inverse-border: #ffffff66;
+    --ink-inverse-divider: #ffffff4d;
+
+    /* EFFECTS */
+    --shadow-raised: 0 8px 20px rgba(0, 0, 0, 0.16);
+    --focus-ring: 0 0 0 4px #4f8f3f59;
 
     /* SPACING */
+    --space-1: 4px;
     --space-2: 8px;
     --space-4: 16px;
     --space-6: 24px;
