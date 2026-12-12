@@ -1,0 +1,45 @@
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-8);
+    max-width: 400px;
+
+    .form-header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+
+        .form-title {
+            font: var(--text-heading);
+            color: var(--ink);
+        }
+
+        .form-subtitle {
+            font: var(--text-body);
+            color: var(--ink-muted);
+        }
+    }
+
+    .login-form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-6);
+
+        .form-message {
+            font: var(--text-body-small);
+            color: var(--ink-muted);
+        }
+
+        .form-message-error {
+            color: var(--danger);
+        }
+    }
+}
+
+@media (max-width: 400px) {
+    .form-container {
+        max-width: none;
+        width: 100%;
+    }
+}
