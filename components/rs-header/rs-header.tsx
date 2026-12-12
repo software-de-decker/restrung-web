@@ -174,31 +174,33 @@ export default function RsHeader({ userName = 'Account', onLogout }: RsHeaderPro
                 aria-label="Main"
                 className={`header-nav ${menuOpen ? 'open' : ''} ${pill ? 'pilled' : ''}`}
             >
-                <span
-                    className={`nav-pill ${pillAnimated ? 'animated' : ''}`}
-                    aria-hidden="true"
-                    style={{ left: pill?.left ?? 0, width: pill?.width ?? 0 }}
-                />
-                {NAV_ITEMS.map(({ href, label }) => {
-                    const active = isActive(pathname, href);
-                    return (
-                        <Link
-                            key={href}
-                            href={href}
-                            className={`nav-link ${active ? 'current' : ''}`}
-                            aria-current={active ? 'page' : undefined}
-                        >
-                            {label}
-                        </Link>
-                    );
-                })}
-                <ProfileMenu
-                    className="profile-mobile"
-                    userName={userName}
-                    open={profileOpen}
-                    onToggle={toggleProfile}
-                    onLogout={onLogout}
-                />
+                <div className="header-nav-items">
+                    <span
+                        className={`nav-pill ${pillAnimated ? 'animated' : ''}`}
+                        aria-hidden="true"
+                        style={{ left: pill?.left ?? 0, width: pill?.width ?? 0 }}
+                    />
+                    {NAV_ITEMS.map(({ href, label }) => {
+                        const active = isActive(pathname, href);
+                        return (
+                            <Link
+                                key={href}
+                                href={href}
+                                className={`nav-link ${active ? 'current' : ''}`}
+                                aria-current={active ? 'page' : undefined}
+                            >
+                                {label}
+                            </Link>
+                        );
+                    })}
+                    <ProfileMenu
+                        className="profile-mobile"
+                        userName={userName}
+                        open={profileOpen}
+                        onToggle={toggleProfile}
+                        onLogout={onLogout}
+                    />
+                </div>
             </nav>
         </header>
     );
