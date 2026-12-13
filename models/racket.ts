@@ -14,6 +14,7 @@ export interface IRacketDto {
     createdAt: Timestamp;
     gripSize: GripSize;
     headSize: IMeasurement;
+    image: string;
     length: IMeasurement;
     line: string;
     model: string;
