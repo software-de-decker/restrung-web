@@ -1,17 +1,20 @@
 import RsHeader from '@/components/rs-header/rs-header';
-import { getCurrentUser } from '@/lib/firebase/auth/current-user';
+import { getCurrentUser, getCurrentUserDto } from '@/lib/firebase/auth/current-user';
+import { UnitOfMeasurement } from '@/models/user';
 
 export default async function AppLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    const user = await getCurrentUser();
-    const userName = user?.displayName || user?.email || 'Account';
+    const [sessionUser, user] = await Promise.all([getCurrentUser(), getCurrentUserDto()]);
+    const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(' ');
+    const userName = fullName || sessionUser?.email || 'Account';
+    const unitOfMeasurement = user?.unitOfMeasurement ?? UnitOfMeasurement.IMPERIAL;
 
     return (
         <>
-            <RsHeader userName={userName} />
+            <RsHeader userName={userName} unitOfMeasurement={unitOfMeasurement} />
             <main className="app-main">{children}</main>
         </>
     );
