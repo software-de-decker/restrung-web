@@ -1,4 +1,5 @@
 import { IMeasurement } from '@/models/measurement';
+import { DocumentReference } from 'firebase/firestore';
 
 export enum StringMaterial {
     NAT_GUT = 'natural gut',
@@ -9,9 +10,11 @@ export enum StringMaterial {
 }
 
 export interface IString {
+    reference: DocumentReference;
     brand: string;
-    material: StringMaterial;
-    gauges: Array<IMeasurement>;
+    clientString: boolean;
     colours: Array<string>;
+    gauges: Array<IMeasurement>;
+    material: StringMaterial;
     name: string;
 }
