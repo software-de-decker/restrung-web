@@ -1,10 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import RsMenuButton from '@/components/rs-menu-button/rs-menu-button';
 import RsProfileMenu from '@/components/rs-profile-menu/rs-profile-menu';
 import { IPillPosition } from '@/models/navigation';
 import { NAV_ITEMS } from '@/utils/constants/routes';
@@ -94,16 +93,12 @@ export default function RsHeader({ userName }: RsHeaderProps) {
                     open={profileOpen}
                     onToggle={toggleProfile}
                 />
-                <button
-                    type="button"
+                <RsMenuButton
                     className="menu-button"
-                    onClick={() => setMenuOpen((open) => !open)}
-                    aria-label="Menu"
-                    aria-expanded={menuOpen}
-                    aria-controls="main-nav"
-                >
-                    <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
-                </button>
+                    open={menuOpen}
+                    controls="main-nav"
+                    onToggle={() => setMenuOpen((open) => !open)}
+                />
             </div>
 
             <nav
