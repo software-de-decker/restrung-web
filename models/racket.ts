@@ -24,3 +24,20 @@ export interface IRacketDto {
     weight: IMeasurement;
     year: number;
 }
+
+export interface IRacketCardStringing {
+    mains: string;
+    crosses: string;
+    strungAt: Timestamp;
+}
+
+export interface IRacketCard {
+    brand: string;
+    image: string;
+    lastStringing?: IRacketCardStringing;
+    line: string;
+    model: string;
+    number: number;
+    player: string;
+    year: number;
+}
