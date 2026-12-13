@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser } from '@fortawesome/free-solid-svg-icons';
+import RsProfileTrigger from '@/components/rs-profile-trigger/rs-profile-trigger';
 import RsLogoutForm from '@/components/rs-logout-form/rs-logout-form';
 import './rs-profile-menu.scss';
 
@@ -20,19 +19,7 @@ export default function RsProfileMenu({
     return (
         <div className={`rs-profile-menu ${className}`}>
             <div className={`profile-card ${open ? 'open' : ''}`}>
-                <button
-                    type="button"
-                    className="profile-trigger"
-                    onClick={onToggle}
-                    aria-label="Account menu"
-                    aria-haspopup="menu"
-                    aria-expanded={open}
-                >
-                    <span className="profile-avatar">
-                        <FontAwesomeIcon icon={faUser} />
-                    </span>
-                    <span className="profile-name">{userName}</span>
-                </button>
+                <RsProfileTrigger userName={userName} open={open} onToggle={onToggle} />
                 <div className="profile-body">
                     <div role="menu">
                         <div className="profile-items">

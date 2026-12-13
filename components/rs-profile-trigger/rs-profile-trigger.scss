@@ -1,0 +1,38 @@
+.rs-profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+    color: inherit;
+
+    .profile-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: var(--space-8);
+        height: var(--space-8);
+        overflow: hidden;
+        border-radius: var(--radius-full);
+        background: var(--ink-inverse-wash-strong);
+        transition: background-color 0.25s ease;
+
+        font-size: 16px;
+    }
+
+    &[aria-expanded='true'] .profile-avatar {
+        background: var(--brand-wash-strong);
+    }
+
+    .profile-name {
+        font: var(--text-control);
+        white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .profile-avatar {
+            transition: none;
+        }
+    }
+}
