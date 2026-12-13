@@ -1,0 +1,32 @@
+.rackets-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.rackets-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.rackets-list-title {
+    margin: 0;
+    font: var(--text-heading);
+    letter-spacing: -0.2px;
+    color: var(--brand);
+}
+
+.rackets-list-item {
+    flex: none;
+    width: 85%;
+    scroll-snap-align: start;
+}
+
+@container (min-width: 44em) {
+    .rackets-list-item {
+        width: 24%;
+    }
+}
