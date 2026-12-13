@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser } from '@fortawesome/free-solid-svg-icons';
+import { logoutAction } from '@/actions/auth';
 import './rs-profile-menu.scss';
 
 interface RsProfileMenuProps {
@@ -8,7 +9,6 @@ interface RsProfileMenuProps {
     userName: string;
     open: boolean;
     onToggle: () => void;
-    onLogout?: () => void;
 }
 
 export default function RsProfileMenu({
@@ -16,7 +16,6 @@ export default function RsProfileMenu({
     userName,
     open,
     onToggle,
-    onLogout,
 }: RsProfileMenuProps) {
     return (
         <div className={`rs-profile-menu ${className}`}>
@@ -41,14 +40,15 @@ export default function RsProfileMenu({
                             <Link role="menuitem" href="/settings" className="profile-item">
                                 Settings
                             </Link>
-                            <button
-                                type="button"
-                                role="menuitem"
-                                className="profile-item profile-item-danger"
-                                onClick={onLogout}
-                            >
-                                Log out
-                            </button>
+                            <form action={logoutAction}>
+                                <button
+                                    type="submit"
+                                    role="menuitem"
+                                    className="profile-item profile-item-danger"
+                                >
+                                    Log out
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>

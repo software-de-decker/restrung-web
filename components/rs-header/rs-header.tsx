@@ -11,15 +11,14 @@ import { NAV_ITEMS } from '@/utils/constants/routes';
 import './rs-header.scss';
 
 interface RsHeaderProps {
-    userName?: string;
-    onLogout?: () => void;
+    userName: string;
 }
 
 function isActive(pathname: string, href: string) {
     return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export default function RsHeader({ userName = 'Account', onLogout }: RsHeaderProps) {
+export default function RsHeader({ userName }: RsHeaderProps) {
     const pathname = usePathname();
     const headerRef = useRef<HTMLElement>(null);
     const navRef = useRef<HTMLElement>(null);
@@ -94,7 +93,6 @@ export default function RsHeader({ userName = 'Account', onLogout }: RsHeaderPro
                     userName={userName}
                     open={profileOpen}
                     onToggle={toggleProfile}
-                    onLogout={onLogout}
                 />
                 <button
                     type="button"
@@ -138,7 +136,6 @@ export default function RsHeader({ userName = 'Account', onLogout }: RsHeaderPro
                         userName={userName}
                         open={profileOpen}
                         onToggle={toggleProfile}
-                        onLogout={onLogout}
                     />
                 </div>
             </nav>

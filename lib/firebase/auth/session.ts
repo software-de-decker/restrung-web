@@ -1,10 +1,16 @@
+import { ISessionUser } from '@/models/session-user';
+
 export const SESSION_COOKIE_NAME = 'rs-session';
 export const SESSION_MAX_AGE_SECONDS = 60 * 60;
 
-export async function verifyIdToken(idToken: string | undefined): Promise<boolean> {
+interface IAccountLookupResponse {
+    users?: Array<{ localId: string; email?: string; displayName?: string }>;
+}
+
+export async function lookupUser(idToken: string | undefined): Promise<ISessionUser | null> {
     const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
     if (!idToken || !apiKey) {
-        return false;
+        return null;
     }
 
     try {
@@ -17,8 +23,21 @@ export async function verifyIdToken(idToken: string | undefined): Promise<boolea
                 cache: 'no-store',
             }
         );
-        return response.ok;
+        if (!response.ok) {
+            return null;
+        }
+
+        const user = ((await response.json()) as IAccountLookupResponse).users?.[0];
+        if (!user) {
+            return null;
+        }
+
+        return { uid: user.localId, email: user.email ?? '', displayName: user.displayName ?? '' };
     } catch {
-        return false;
+        return null;
     }
+}
+
+export async function verifyIdToken(idToken: string | undefined): Promise<boolean> {
+    return (await lookupUser(idToken)) !== null;
 }
