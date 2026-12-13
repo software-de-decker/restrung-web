@@ -2,9 +2,12 @@
 
 import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBars, faUser, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import RsProfileMenu from '@/components/rs-profile-menu/rs-profile-menu';
+import { IPillPosition } from '@/models/navigation';
+import { NAV_ITEMS } from '@/utils/constants/routes';
 import './rs-header.scss';
 
 interface RsHeaderProps {
@@ -12,71 +15,8 @@ interface RsHeaderProps {
     onLogout?: () => void;
 }
 
-interface NavItem {
-    href: string;
-    label: string;
-}
-
-interface PillPosition {
-    left: number;
-    width: number;
-}
-
-const NAV_ITEMS: NavItem[] = [
-    { href: '/rackets', label: 'Rackets' },
-    { href: '/strings', label: 'Strings' },
-];
-
 function isActive(pathname: string, href: string) {
     return pathname === href || pathname.startsWith(`${href}/`);
-}
-
-interface ProfileMenuProps {
-    className: string;
-    userName: string;
-    open: boolean;
-    onToggle: () => void;
-    onLogout?: () => void;
-}
-
-function ProfileMenu({ className, userName, open, onToggle, onLogout }: ProfileMenuProps) {
-    return (
-        <div className={`profile ${className}`}>
-            <div className={`profile-card ${open ? 'open' : ''}`}>
-                <button
-                    type="button"
-                    className="profile-trigger"
-                    onClick={onToggle}
-                    aria-label="Account menu"
-                    aria-haspopup="menu"
-                    aria-expanded={open}
-                >
-                    <span className="profile-avatar">
-                        <FontAwesomeIcon icon={faUser} />
-                    </span>
-                    <span className="profile-name">{userName}</span>
-                </button>
-                <div className="profile-body">
-                    <div role="menu">
-                        <div className="profile-items">
-                            <div className="profile-divider" />
-                            <Link role="menuitem" href="/settings" className="profile-item">
-                                Settings
-                            </Link>
-                            <button
-                                type="button"
-                                role="menuitem"
-                                className="profile-item profile-item-danger"
-                                onClick={onLogout}
-                            >
-                                Log out
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
 }
 
 export default function RsHeader({ userName = 'Account', onLogout }: RsHeaderProps) {
@@ -85,7 +25,7 @@ export default function RsHeader({ userName = 'Account', onLogout }: RsHeaderPro
     const navRef = useRef<HTMLElement>(null);
     const [menuOpen, setMenuOpen] = useState(false);
     const [profileOpen, setProfileOpen] = useState(false);
-    const [pill, setPill] = useState<PillPosition | null>(null);
+    const [pill, setPill] = useState<IPillPosition | null>(null);
     const [pillAnimated, setPillAnimated] = useState(false);
 
     // Slide the desktop pill under the active link.
@@ -149,7 +89,7 @@ export default function RsHeader({ userName = 'Account', onLogout }: RsHeaderPro
             </Link>
 
             <div className="header-actions">
-                <ProfileMenu
+                <RsProfileMenu
                     className="profile-desktop"
                     userName={userName}
                     open={profileOpen}
@@ -193,7 +133,7 @@ export default function RsHeader({ userName = 'Account', onLogout }: RsHeaderPro
                             </Link>
                         );
                     })}
-                    <ProfileMenu
+                    <RsProfileMenu
                         className="profile-mobile"
                         userName={userName}
                         open={profileOpen}
