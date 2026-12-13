@@ -7,7 +7,8 @@ import { isValidEmail } from '@/utils/validation/email';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { SESSION_COOKIE_NAME, SESSION_MAX_AGE_SECONDS } from '@/lib/firebase/auth/session';
-import { getEntityById, USERS_COLLECTION } from '@/lib/firebase/firestore/entity-store';
+import { getEntityById } from '@/lib/firebase/firestore/entity-store';
+import { USERS_COLLECTION } from '@/lib/firebase/constants';
 import { IUserDto } from '@/models/user';
 
 export async function loginFormAction(

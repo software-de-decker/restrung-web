@@ -2,8 +2,6 @@ import { Entity } from '@/models/state-entity';
 import { collection, doc, DocumentReference, getDoc, getDocs } from 'firebase/firestore';
 import { db } from '../config';
 
-export const USERS_COLLECTION = 'users';
-
 export async function getEntityByReference<T extends Entity>(
     docRef: DocumentReference
 ): Promise<T | null> {
