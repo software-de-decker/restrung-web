@@ -11,13 +11,13 @@ export default async function Home({ searchParams }: HomeProps) {
     const { sort } = await searchParams;
 
     return (
-        <main style={{ padding: 'var(--space-8)' }}>
+        <div style={{ padding: 'var(--space-8)' }}>
             <RsRacketsList
                 title="My rackets"
                 rackets={mockRackets}
                 sort={parseRacketSort(sort)}
                 sortParam="sort"
             />
-        </main>
+        </div>
     );
 }
