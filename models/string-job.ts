@@ -17,7 +17,7 @@ export interface IStringDirection {
     tension: IMeasurement;
 }
 
-export interface IStringJob {
+export interface IStringJobDto {
     createdAt: Timestamp;
     crosses: IStringDirection;
     mains: IStringDirection;

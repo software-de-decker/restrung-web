@@ -8,7 +8,7 @@ export enum GripSize {
     L4 = 'l4',
 }
 
-export interface IRacket {
+export interface IRacketDto {
     reference: DocumentReference;
     brand: string;
     createdAt: Timestamp;
