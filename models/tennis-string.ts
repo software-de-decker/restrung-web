@@ -9,7 +9,7 @@ export enum StringMaterial {
     OTHER = 'other',
 }
 
-export interface IString {
+export interface IStringDto {
     reference: DocumentReference;
     brand: string;
     clientString: boolean;

@@ -1,9 +1,9 @@
-import type { IUser } from './user';
-import type { IRacket } from './racket';
-import type { IStringJob } from './string-job';
-import type { IString } from './tennis-string';
+import type { IUserDto } from './user';
+import type { IRacketDto } from './racket';
+import type { IStringJobDto } from './string-job';
+import type { IStringDto } from './tennis-string';
 
-export type Entity = IUser | IString | IStringJob | IRacket;
+export type Entity = IUserDto | IStringDto | IStringJobDto | IRacketDto;
 
 export interface IStateEntity {
     loading: boolean;

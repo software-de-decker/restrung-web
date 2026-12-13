@@ -8,12 +8,13 @@ export enum GripSize {
     L4 = 'l4',
 }
 
-export interface IRacket {
+export interface IRacketDto {
     reference: DocumentReference;
     brand: string;
     createdAt: Timestamp;
     gripSize: GripSize;
     headSize: IMeasurement;
+    image: string;
     length: IMeasurement;
     line: string;
     model: string;
@@ -21,5 +22,22 @@ export interface IRacket {
     player: DocumentReference;
     stringingNotes: string;
     weight: IMeasurement;
+    year: number;
+}
+
+export interface IRacketCardStringing {
+    mains: string;
+    crosses: string;
+    strungAt: Timestamp;
+}
+
+export interface IRacketCard {
+    brand: string;
+    image: string;
+    lastStringing?: IRacketCardStringing;
+    line: string;
+    model: string;
+    number: number;
+    player: string;
     year: number;
 }

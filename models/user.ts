@@ -5,7 +5,7 @@ export enum UserRole {
     PLAYER = 'player',
 }
 
-export interface IUser {
+export interface IUserDto {
     reference: DocumentReference;
     createdAt: Timestamp;
     firstName: string;

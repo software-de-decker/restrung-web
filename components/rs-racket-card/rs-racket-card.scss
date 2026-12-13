@@ -1,0 +1,136 @@
+@mixin raised {
+    transform: scale(1.03);
+    box-shadow:
+        0 4px 8px rgba(110, 110, 115, 0.42),
+        0 8px 20px rgba(27, 67, 50, 0.28),
+        0 12px 30px rgba(79, 143, 63, 0.22);
+}
+
+.racket-card {
+    background-color: var(--surface-100);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.06),
+        0 4px 14px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &:active,
+    &:has(:focus-visible) {
+        @include raised;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            @include raised;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:active,
+        &:has(:focus-visible),
+        &:hover {
+            transform: none;
+        }
+    }
+}
+
+.racket-card-link {
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    text-decoration: none;
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent);
+        border-radius: var(--radius-md);
+    }
+}
+
+.racket-card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--surface-200);
+}
+
+.racket-card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: var(--space-4);
+}
+
+.racket-card-brand {
+    margin: 0;
+    font: var(--text-caption);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: var(--brand);
+}
+
+.racket-card-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-2);
+}
+
+.racket-card-title {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin: 0;
+    font: var(--text-subheading);
+    font-weight: 700;
+}
+
+.racket-card-year {
+    font: var(--text-mono-small);
+    color: var(--ink-muted);
+}
+
+.racket-card-player {
+    margin: 0;
+    font: var(--text-body);
+    line-height: 24px;
+    color: var(--brand);
+}
+
+.racket-card-specs {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--space-2);
+    font: var(--text-body-small);
+    color: var(--ink-muted);
+}
+
+.racket-card-spec {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    white-space: nowrap;
+}
+
+.racket-card-spec-label {
+    flex: none;
+}
+
+.racket-card-spec-value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right;
+    color: var(--ink);
+}
