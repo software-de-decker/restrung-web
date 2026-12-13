@@ -1,0 +1,53 @@
+.scroll-row {
+    container-type: inline-size;
+}
+
+.scroll-row-viewport {
+    position: relative;
+}
+
+.scroll-row-strip {
+    --strip-inset: calc(var(--space-8) + var(--space-2));
+
+    display: flex;
+    gap: var(--space-4);
+    margin: calc(-1 * var(--space-8));
+    padding: var(--strip-inset);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--strip-inset);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.scroll-row-fade {
+    position: absolute;
+    top: calc(-1 * var(--space-8));
+    bottom: calc(-1 * var(--space-8));
+    width: calc(16% + var(--space-8));
+    pointer-events: none;
+
+    &-left {
+        left: calc(-1 * var(--space-8));
+        background: linear-gradient(to right, var(--surface-100), transparent);
+    }
+
+    &-right {
+        right: calc(-1 * var(--space-8));
+        background: linear-gradient(to left, var(--surface-100), transparent);
+    }
+}
+
+.row-scroll-button.scroll-row-button {
+    display: none;
+}
+
+@container (min-width: 44em) {
+    .row-scroll-button.scroll-row-button {
+        display: flex;
+    }
+}
