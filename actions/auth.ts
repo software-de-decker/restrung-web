@@ -1,7 +1,7 @@
 'use server';
 
 import { FirebaseError } from 'firebase/app';
-import { login, resetPassword } from '@/lib/firebase/auth/auth-store';
+import { login, logOut, resetPassword } from '@/lib/firebase/auth/auth-store';
 import { convertToLoginForm, ILoginFormState, IResetPasswordState } from '@/models/forms';
 import { isValidEmail } from '@/utils/validation/email';
 import { redirect } from 'next/navigation';
@@ -67,4 +67,10 @@ export async function requestPasswordReset(email: string): Promise<IResetPasswor
                   : 'Could not send the reset link. Please try again.';
         return { success: false, message };
     }
+}
+
+export async function logoutAction() {
+    (await cookies()).delete(SESSION_COOKIE_NAME);
+    await logOut();
+    redirect('/login');
 }

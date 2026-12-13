@@ -1,0 +1,14 @@
+.rs-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--space-2) 0 var(--space-2) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: 24px;
+    color: var(--ink-inverse);
+
+    svg {
+        width: 1em;
+    }
+}

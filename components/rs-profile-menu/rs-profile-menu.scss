@@ -1,0 +1,91 @@
+/* Profile card: expands into a dropdown menu */
+.rs-profile-menu {
+    position: relative;
+
+    .profile-card {
+        position: relative;
+        z-index: 10;
+        border: 1px solid var(--ink-inverse-border);
+        border-radius: var(--radius-md);
+        background: var(--ink-inverse-wash);
+        color: var(--ink-inverse);
+        overflow: hidden;
+        transition:
+            background-color 0.25s ease,
+            color 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease;
+
+        &.open {
+            background: var(--surface-100);
+            color: var(--brand);
+            border-color: var(--surface-100);
+            box-shadow: var(--shadow-raised);
+
+            .profile-body {
+                grid-template-rows: 1fr;
+                visibility: visible;
+                opacity: 1;
+                transition:
+                    grid-template-rows 0.25s ease,
+                    opacity 0.25s ease,
+                    visibility 0s;
+            }
+        }
+    }
+
+    .profile-body {
+        display: grid;
+        grid-template-rows: 0fr;
+        visibility: hidden;
+        opacity: 0;
+        transition:
+            grid-template-rows 0.25s ease,
+            opacity 0.25s ease,
+            visibility 0s linear 0.25s;
+
+        > div {
+            min-height: 0;
+            overflow: hidden;
+        }
+    }
+
+    .profile-items {
+        display: flex;
+        flex-direction: column;
+        padding: 0 var(--space-2) var(--space-2);
+    }
+
+    .profile-divider {
+        margin: 0 var(--space-2) var(--space-2);
+        border-top: 1px solid var(--border);
+    }
+
+    .profile-item {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        text-decoration: none;
+        padding: var(--space-2);
+        border-radius: var(--radius-sm);
+        font: var(--text-body);
+        text-align: left;
+        color: var(--ink);
+
+        &:hover {
+            background: var(--surface-200);
+        }
+    }
+
+    .profile-item-danger {
+        color: var(--danger);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .profile-card,
+        .profile-body,
+        .profile-card.open .profile-body {
+            transition: none;
+        }
+    }
+}

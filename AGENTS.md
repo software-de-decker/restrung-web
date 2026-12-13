@@ -39,3 +39,12 @@ Every PR description uses this format:
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# Commit messages
+
+- One short subject line, prefixed with the issue number: `#46 Add application header UI`.
+- No body, no trailers (`Co-Authored-By`, session links, etc.).
+
+# Attribution
+
+- No AI attribution, generated-by footers or session links in commits, PR descriptions or comments.
