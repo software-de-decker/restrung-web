@@ -1,4 +1,4 @@
-import { Timestamp } from 'firebase/firestore';
+import { DocumentReference, Timestamp } from 'firebase/firestore';
 
 export enum UserRole {
     STRINGER = 'stringer',
@@ -6,11 +6,11 @@ export enum UserRole {
 }
 
 export interface IUser {
+    reference: DocumentReference;
+    createdAt: Timestamp;
     firstName: string;
+    isAdmin: boolean;
     lastName: string;
-    email: string;
     phone: string;
     roles: Array<UserRole>;
-    isAdmin: boolean;
-    createdAt: Timestamp;
 }

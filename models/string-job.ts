@@ -1,4 +1,4 @@
-import { Timestamp, DocumentReference } from 'firebase/firestore';
+import { DocumentReference, Timestamp } from 'firebase/firestore';
 import { IMeasurement } from '@/models/measurement';
 
 export interface IPrice {
@@ -6,25 +6,23 @@ export interface IPrice {
     value: number;
 }
 
-export interface IStringJobRacket {
-    reference: DocumentReference;
-    personalNumber: number;
+export interface IStringJobString {
+    id: DocumentReference;
+    gauge: number;
+    colour: number;
 }
 
-export interface IStringDirections {
-    mains: string | IMeasurement | DocumentReference;
-    crosses: string | IMeasurement | DocumentReference;
+export interface IStringDirection {
+    string: IStringJobString;
+    tension: IMeasurement;
 }
 
 export interface IStringJob {
-    colour: IStringDirections;
-    gauge: IStringDirections;
-    tension: IStringDirections;
-    personalString: boolean;
-    price: IPrice;
-    racket: IStringJobRacket;
-    stringer: string;
-    duration: number;
-    string: IStringDirections;
     createdAt: Timestamp;
+    crosses: IStringDirection;
+    mains: IStringDirection;
+    playtime: number;
+    price: IPrice;
+    racket: DocumentReference;
+    stringer: DocumentReference;
 }

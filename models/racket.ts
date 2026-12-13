@@ -1,4 +1,4 @@
-import { Timestamp } from 'firebase/firestore';
+import { DocumentReference, Timestamp } from 'firebase/firestore';
 import { IMeasurement } from '@/models/measurement';
 
 export enum GripSize {
@@ -9,14 +9,17 @@ export enum GripSize {
 }
 
 export interface IRacket {
+    reference: DocumentReference;
     brand: string;
-    line: string;
-    model: string;
+    createdAt: Timestamp;
     gripSize: GripSize;
     headSize: IMeasurement;
     length: IMeasurement;
+    line: string;
+    model: string;
+    number: number;
+    player: DocumentReference;
+    stringingNotes: string;
     weight: IMeasurement;
     year: number;
-    stringingNotes: string;
-    createdAt: Timestamp;
 }
