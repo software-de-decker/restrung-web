@@ -3,15 +3,12 @@ $ease-out: cubic-bezier(0.4, 0, 0.2, 1);
 $link-height: 44px;
 
 .rs-header {
-    --pad-left: max(var(--space-4), env(safe-area-inset-left));
-    --pad-right: max(var(--space-4), env(safe-area-inset-right));
-
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
     gap: 0 var(--space-2);
-    padding: var(--space-2) var(--pad-right) var(--space-2) var(--pad-left);
+    padding: var(--space-2) var(--space-4);
     background: var(--brand);
     color: var(--ink-inverse);
 
@@ -60,9 +57,9 @@ $link-height: 44px;
         position: relative;
         display: grid;
         grid-template-rows: 0fr;
-        width: calc(100% + var(--pad-left) + var(--pad-right));
-        margin: 0 calc(-1 * var(--pad-right)) 0 calc(-1 * var(--pad-left));
-        padding: 0 var(--pad-right) 0 var(--pad-left);
+        width: calc(100% + 2 * var(--space-4));
+        margin: 0 calc(-1 * var(--space-4));
+        padding: 0 var(--space-4);
         border-top: 0 solid var(--ink-inverse-divider);
         overflow: hidden;
         opacity: 0;
@@ -78,7 +75,7 @@ $link-height: 44px;
 
         &.open {
             margin-top: var(--space-2);
-            padding: var(--space-4) var(--pad-right) var(--space-2) var(--pad-left);
+            padding: var(--space-4) var(--space-4) var(--space-2);
             border-top-width: 1px;
             grid-template-rows: 1fr;
             opacity: 1;
