@@ -1,5 +1,5 @@
 import RsHeader from '@/components/rs-header/rs-header';
-import { getCurrentUser, getCurrentUserDto } from '@/lib/firebase/auth/current-user';
+import { getCurrentUser, getCurrentUserDto } from '@/lib/firebase/admin/current-user';
 import { UnitOfMeasurement } from '@/models/user';
 
 export default async function AppLayout({

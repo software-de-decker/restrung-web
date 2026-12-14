@@ -13,7 +13,7 @@
         "format:check": "prettier --check ."
     },
     "engines": {
-        "node": ">=20"
+        "node": ">=22"
     },
     "dependencies": {
         "@fortawesome/fontawesome-svg-core": "^7.3.1",
@@ -22,9 +22,11 @@
         "@fortawesome/react-fontawesome": "^3.5.0",
         "cloudinary": "^2.11.0",
         "firebase": "^12.19.0",
+        "firebase-admin": "^14.6.0",
         "next": "16.5.1",
         "react": "19.3.1",
-        "react-dom": "19.3.1"
+        "react-dom": "19.3.1",
+        "server-only": "^0.0.1"
     },
     "devDependencies": {
         "@tailwindcss/postcss": "^4.3.5",
