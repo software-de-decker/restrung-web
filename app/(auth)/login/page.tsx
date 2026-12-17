@@ -1,9 +1,15 @@
 import './login-page.scss';
 import Image from 'next/image';
+import { redirect } from 'next/navigation';
 import { VERSION_NUMBER } from '@/utils/constants/version';
 import RsLoginForm from '@/components/rs-login-form/rs-login-form';
+import { getCurrentUser } from '@/lib/firebase/admin/current-user';
 
-export default function LoginPage() {
+export default async function LoginPage() {
+    if (await getCurrentUser()) {
+        redirect('/');
+    }
+
     return (
         <div className="page-container">
             <div className="info-column">
