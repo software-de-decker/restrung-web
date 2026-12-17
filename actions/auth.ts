@@ -7,6 +7,10 @@ import { isValidEmail } from '@/utils/validation/email';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { SESSION_COOKIE_NAME, SESSION_MAX_AGE_SECONDS } from '@/lib/firebase/auth/session';
+import { getEntityById } from '@/lib/firebase/admin/entity-store';
+import { createSessionCookie } from '@/lib/firebase/admin/session';
+import { USERS_COLLECTION } from '@/lib/firebase/collections';
+import { IUserDto } from '@/models/user';
 
 export async function loginFormAction(
     _prevState: ILoginFormState,
@@ -25,7 +29,16 @@ export async function loginFormAction(
     try {
         const credential = await login(email.trim(), password);
         const idToken = await credential.user.getIdToken();
-        (await cookies()).set(SESSION_COOKIE_NAME, idToken, {
+        // The server-side client SDK is shared, so never keep it signed in.
+        await logOut();
+
+        const user = await getEntityById<IUserDto>(USERS_COLLECTION, credential.user.uid);
+        if (!user) {
+            return { error: 'No user profile found for this account.' };
+        }
+
+        const sessionCookie = await createSessionCookie(idToken);
+        (await cookies()).set(SESSION_COOKIE_NAME, sessionCookie, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
             sameSite: 'lax',
@@ -71,6 +84,5 @@ export async function requestPasswordReset(email: string): Promise<IResetPasswor
 
 export async function logoutAction() {
     (await cookies()).delete(SESSION_COOKIE_NAME);
-    await logOut();
     redirect('/login');
 }

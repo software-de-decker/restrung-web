@@ -5,6 +5,11 @@ export enum UserRole {
     PLAYER = 'player',
 }
 
+export enum UnitOfMeasurement {
+    IMPERIAL = 'imperial',
+    METRIC = 'metric',
+}
+
 export interface IUserDto {
     reference: DocumentReference;
     createdAt: Timestamp;
@@ -13,4 +18,5 @@ export interface IUserDto {
     lastName: string;
     phone: string;
     roles: Array<UserRole>;
+    unitOfMeasurement: UnitOfMeasurement;
 }

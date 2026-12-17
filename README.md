@@ -21,7 +21,7 @@ A personal tennis string tracking app. Keep track of your rackets, string collec
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 22+
 - A Firebase project with Firestore and Authentication enabled
 - A Vercel account (for deployment)
 
@@ -56,7 +56,10 @@ NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
 NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
 NEXT_PUBLIC_FIREBASE_APP_ID=
 NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=
+FIREBASE_SERVICE_ACCOUNT_KEY=
 ```
+
+`FIREBASE_SERVICE_ACCOUNT_KEY` holds the service account JSON (Firebase console → Project settings → Service accounts → Generate new private key) on a single line. Never commit it.
 
 4. Run the development server
 

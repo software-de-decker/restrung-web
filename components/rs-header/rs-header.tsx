@@ -6,18 +6,20 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import RsMenuButton from '@/components/rs-menu-button/rs-menu-button';
 import RsProfileMenu from '@/components/rs-profile-menu/rs-profile-menu';
 import { IPillPosition } from '@/models/navigation';
+import { UnitOfMeasurement } from '@/models/user';
 import { NAV_ITEMS } from '@/utils/constants/routes';
 import './rs-header.scss';
 
 interface RsHeaderProps {
     userName: string;
+    unitOfMeasurement: UnitOfMeasurement;
 }
 
 function isActive(pathname: string, href: string) {
     return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export default function RsHeader({ userName }: RsHeaderProps) {
+export default function RsHeader({ userName, unitOfMeasurement }: RsHeaderProps) {
     const pathname = usePathname();
     const headerRef = useRef<HTMLElement>(null);
     const navRef = useRef<HTMLElement>(null);
@@ -90,6 +92,7 @@ export default function RsHeader({ userName }: RsHeaderProps) {
                 <RsProfileMenu
                     className="profile-desktop"
                     userName={userName}
+                    unitOfMeasurement={unitOfMeasurement}
                     open={profileOpen}
                     onToggle={toggleProfile}
                 />
@@ -129,6 +132,7 @@ export default function RsHeader({ userName }: RsHeaderProps) {
                     <RsProfileMenu
                         className="profile-mobile"
                         userName={userName}
+                        unitOfMeasurement={unitOfMeasurement}
                         open={profileOpen}
                         onToggle={toggleProfile}
                     />
